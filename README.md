@@ -1,4 +1,4 @@
-# IMDb Sentiment Analysis — Fine-Tuning DistilBERT vs. Baseline
+# Transformer-Based Sentiment Classification for Movie Reviews
 
 **RMDS (7PAM2015) — Assignment 3: Large Language Models**
 University of Hertfordshire, MSc Data Science with Advanced Research
@@ -9,20 +9,20 @@ This project fine-tunes **DistilBERT** for binary sentiment classification (posi
 
 ## Results
 
-| Model | Accuracy | Precision | Recall | F1 |
-|---|---|---|---|---|
-| TF-IDF + Logistic Regression (baseline) | 88.04% | 87.93% | 88.18% | 88.05% |
-| **DistilBERT (fine-tuned)** | **91.42%** | **91.07%** | **91.84%** | **91.46%** |
+| Model                                   | Accuracy   | Precision  | Recall     | F1         |
+| --------------------------------------- | ---------- | ---------- | ---------- | ---------- |
+| TF-IDF + Logistic Regression (baseline) | 88.04%     | 87.93%     | 88.18%     | 88.05%     |
+| **DistilBERT (fine-tuned)**             | **91.42%** | **91.07%** | **91.84%** | **91.46%** |
 
 Fine-tuning improved F1 by **3.4 percentage points** over the baseline.
 
 ### Hyperparameter sweep (4,000-review subset, for fast iteration)
 
-| Learning rate | Epochs | Accuracy | F1 |
-|---|---|---|---|
-| 2e-5 | 2 | 88.81% | 88.96% |
-| **5e-5** | **2** | **89.37%** | **89.44%** |
-| 2e-5 | 3 | 89.17% | 89.14% |
+| Learning rate | Epochs | Accuracy   | F1         |
+| ------------- | ------ | ---------- | ---------- |
+| 2e-5          | 2      | 88.81%     | 88.96%     |
+| **5e-5**      | **2**  | **89.37%** | **89.44%** |
+| 2e-5          | 3      | 89.17%     | 89.14%     |
 
 Best config found: **lr=5e-5, 2 epochs**. Note: sweep runs use a data subset, so these numbers aren't directly comparable in absolute terms to the full-data main run above — see the notebook/report for the full caveat.
 
@@ -85,11 +85,11 @@ Best config found: **lr=5e-5, 2 epochs**. Note: sweep runs use a data subset, so
 
 ## References
 
-- Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. *NAACL-HLT 2019*.
-- Sanh, V., Debut, L., Chaumond, J., & Wolf, T. (2019). DistilBERT, a distilled version of BERT. *arXiv:1910.01108*.
-- Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. (2011). Learning Word Vectors for Sentiment Analysis. *ACL 2011*.
-- Wolf, T., Debut, L., Sanh, V., et al. (2020). Transformers: State-of-the-Art Natural Language Processing. *EMNLP 2020: System Demonstrations*.
-- Loshchilov, I., & Hutter, F. (2019). Decoupled Weight Decay Regularization (AdamW). *ICLR 2019*.
+- Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. _NAACL-HLT 2019_.
+- Sanh, V., Debut, L., Chaumond, J., & Wolf, T. (2019). DistilBERT, a distilled version of BERT. _arXiv:1910.01108_.
+- Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. (2011). Learning Word Vectors for Sentiment Analysis. _ACL 2011_.
+- Wolf, T., Debut, L., Sanh, V., et al. (2020). Transformers: State-of-the-Art Natural Language Processing. _EMNLP 2020: System Demonstrations_.
+- Loshchilov, I., & Hutter, F. (2019). Decoupled Weight Decay Regularization (AdamW). _ICLR 2019_.
 
 ## Author
 
